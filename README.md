@@ -6,10 +6,10 @@
 
 ## 📖 Project Overview
 
-This project demonstrates a **complete cloud-based data engineering workflow** using the **Brazilian E-Commerce Public Dataset by Olist**.
-It integrates **multiple Azure services** to ingest, transform, enrich, and visualize e-commerce data in a **Medallion Architecture** (Bronze → Silver → Gold).
+An **end-to-end cloud data platform** built on the **Brazilian E-Commerce Public Dataset by Olist**.
+It uses the **Medallion Architecture** (Bronze → Silver → Gold).
 
-Data is ingested from various sources — **GitHub, MySQL, MongoDB** — and processed through a pipeline built using **Azure Data Factory**, **Azure Databricks**, **Azure Synapse Analytics**, and finally visualized in **Power BI**.
+**Azure Data Factory** loads files from GitHub and data from MySQL. **Azure Databricks** cleans the data and joins a MongoDB dataset. **Azure Synapse Analytics** prepares the business tables, and **Power BI** shows the results.
 
 ---
 
@@ -20,8 +20,8 @@ Data is ingested from various sources — **GitHub, MySQL, MongoDB** — and pro
 **Architecture Flow**
 
 1. **Data Sources** → GitHub (JSON), SQL DB (MySQL via Files.io), NoSQL (MongoDB via Files.io)
-2. **Azure Data Factory** → Extracts and ingests data into ADLS Gen2 (Bronze)
-3. **Azure Databricks** → Transforms & enriches data (Silver)
+2. **Azure Data Factory** → Copies the GitHub files and MySQL data into ADLS Gen2 (Bronze)
+3. **Azure Databricks** → Cleans the data and joins the MongoDB dataset (Silver)
 4. **Azure Synapse Analytics** → Models & aggregates data (Gold)
 5. **Power BI** → Connects to Synapse for visualization and reporting
 
@@ -143,6 +143,15 @@ All resources were organized under a single **Resource Group** within an Azure s
 
 ---
 
+## 🔐 Database Logins
+
+The notebooks contain no logins. Set these environment variables before you run them:
+
+* `MYSQL_HOST`, `MYSQL_NAME`, `MYSQL_USER`, `MYSQL_PASSWORD`
+* `MONGO_HOST`, `MONGO_NAME`, `MONGO_USER`, `MONGO_PASSWORD`
+
+---
+
 ## 🔗 Dataset Schema Model
 
 ![Dataset Schema Model](Structure%20and%20flow/Dataset%20schema%20model.png)
@@ -171,14 +180,14 @@ Brazilian-E-Commerce-project/
 
 ---
 
-## 🧮 Key Learnings
+## 🧮 What Was Built
 
-* Implementing **Medallion Architecture** with ADLS Gen2
-* Dynamic pipeline creation in ADF using parameters and ForEach
-* Managed Identity authentication between Azure services
-* Data transformation in Databricks with PySpark and MongoDB integration
-* Building a Serverless SQL Data Warehouse in Synapse
-* Connecting Power BI to Synapse for live analytics
+* Three-layer **Medallion Architecture** on ADLS Gen2
+* Dynamic ingestion pipeline in ADF with parameters and ForEach
+* Managed Identity sign-in between Azure services
+* Data cleaning and joins in Databricks with PySpark and MongoDB
+* Serverless SQL data warehouse in Synapse
+* Power BI dashboard connected to Synapse
 
 ---
 
